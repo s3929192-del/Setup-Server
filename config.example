@@ -1,0 +1,19 @@
+# Example Configuration File for Automated Installation
+# Uncomment the services you want to install
+
+# Database Services
+# INSTALL_MYSQL=true
+# INSTALL_POSTGRESQL=true
+
+# Programming Languages
+# INSTALL_PYTHON=true
+# INSTALL_NODEJS=true
+
+# DevOps Tools
+# INSTALL_DOCKER=true
+# INSTALL_JENKINS=true
+# INSTALL_GIT=true
+
+# Note: This is an example file. 
+# Currently, the setup script uses an interactive menu.
+# This file can be used as a reference or for future automation features.
