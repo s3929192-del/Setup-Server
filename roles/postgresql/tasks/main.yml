@@ -1,0 +1,37 @@
+---
+# PostgreSQL Installation Tasks
+- name: Install PostgreSQL on Debian/Ubuntu
+  apt:
+    name:
+      - postgresql
+      - postgresql-contrib
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+  become: yes
+
+- name: Install PostgreSQL on RedHat/CentOS
+  yum:
+    name:
+      - postgresql-server
+      - postgresql-contrib
+    state: present
+  when: ansible_os_family == "RedHat"
+  become: yes
+
+- name: Initialize PostgreSQL database (RedHat/CentOS)
+  command: postgresql-setup --initdb
+  when: ansible_os_family == "RedHat"
+  become: yes
+  ignore_errors: yes
+
+- name: Ensure PostgreSQL service is started and enabled
+  service:
+    name: postgresql
+    state: started
+    enabled: yes
+  become: yes
+
+- name: Display PostgreSQL installation success message
+  debug:
+    msg: "PostgreSQL installation completed successfully!"

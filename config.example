@@ -1,0 +1,16 @@
+---
+# Example Ansible Playbook Commands
+
+# Install MySQL and Python only
+ansible-playbook setup-custom.yml --extra-vars "services=mysql,python"
+
+# Install Docker and Node.js only
+ansible-playbook setup-custom.yml --extra-vars "services=docker,nodejs"
+
+# Install all services
+ansible-playbook setup-all.yml
+
+# Install single service
+ansible-playbook setup-mysql.yml
+ansible-playbook setup-python.yml
+ansible-playbook setup-docker.yml

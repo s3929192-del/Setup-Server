@@ -1,0 +1,15 @@
+---
+# Main playbook to install all services
+- name: Setup Development Environment
+  hosts: localhost
+  connection: local
+  gather_facts: yes
+  
+  roles:
+    - mysql
+    - postgresql
+    - python
+    - docker
+    - jenkins
+    - nodejs
+    - git

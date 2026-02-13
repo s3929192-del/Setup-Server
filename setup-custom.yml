@@ -1,0 +1,63 @@
+---
+# Custom playbook to install selected services
+# Usage: ansible-playbook setup-custom.yml --extra-vars "services=mysql,python,docker"
+- name: Setup Selected Services
+  hosts: localhost
+  connection: local
+  gather_facts: yes
+  
+  vars:
+    services: ""
+    all_services:
+      - mysql
+      - postgresql
+      - python
+      - docker
+      - jenkins
+      - nodejs
+      - git
+  
+  tasks:
+    - name: Validate services variable
+      fail:
+        msg: "Please specify services to install using --extra-vars 'services=mysql,python,docker'"
+      when: services == ""
+    
+    - name: Parse service list
+      set_fact:
+        selected_services: "{{ services.split(',') | map('trim') | list }}"
+    
+    - name: Install MySQL
+      include_role:
+        name: mysql
+      when: "'mysql' in selected_services"
+    
+    - name: Install PostgreSQL
+      include_role:
+        name: postgresql
+      when: "'postgresql' in selected_services"
+    
+    - name: Install Python
+      include_role:
+        name: python
+      when: "'python' in selected_services"
+    
+    - name: Install Docker
+      include_role:
+        name: docker
+      when: "'docker' in selected_services"
+    
+    - name: Install Jenkins
+      include_role:
+        name: jenkins
+      when: "'jenkins' in selected_services"
+    
+    - name: Install Node.js
+      include_role:
+        name: nodejs
+      when: "'nodejs' in selected_services"
+    
+    - name: Install Git
+      include_role:
+        name: git
+      when: "'git' in selected_services"

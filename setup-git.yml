@@ -1,0 +1,9 @@
+---
+# Playbook to install Git
+- name: Install Git
+  hosts: localhost
+  connection: local
+  gather_facts: yes
+  
+  roles:
+    - git

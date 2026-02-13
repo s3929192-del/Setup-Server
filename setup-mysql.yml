@@ -1,0 +1,9 @@
+---
+# Playbook to install MySQL
+- name: Install MySQL
+  hosts: localhost
+  connection: local
+  gather_facts: yes
+  
+  roles:
+    - mysql
