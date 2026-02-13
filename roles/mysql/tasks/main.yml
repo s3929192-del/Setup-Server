@@ -1,0 +1,31 @@
+---
+# MySQL Installation Tasks
+- name: Install MySQL on Debian/Ubuntu
+  apt:
+    name:
+      - mysql-server
+      - mysql-client
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+  become: yes
+
+- name: Install MySQL on RedHat/CentOS
+  yum:
+    name:
+      - mysql-server
+      - mysql
+    state: present
+  when: ansible_os_family == "RedHat"
+  become: yes
+
+- name: Ensure MySQL service is started and enabled
+  service:
+    name: "{{ 'mysql' if ansible_os_family == 'Debian' else 'mysqld' }}"
+    state: started
+    enabled: yes
+  become: yes
+
+- name: Display MySQL installation success message
+  debug:
+    msg: "MySQL installation completed successfully!"

@@ -1,19 +1,16 @@
-# Example Configuration File for Automated Installation
-# Uncomment the services you want to install
+---
+# Example Ansible Playbook Commands
 
-# Database Services
-# INSTALL_MYSQL=true
-# INSTALL_POSTGRESQL=true
+# Install MySQL and Python only
+ansible-playbook setup-custom.yml --extra-vars "services=mysql,python"
 
-# Programming Languages
-# INSTALL_PYTHON=true
-# INSTALL_NODEJS=true
+# Install Docker and Node.js only
+ansible-playbook setup-custom.yml --extra-vars "services=docker,nodejs"
 
-# DevOps Tools
-# INSTALL_DOCKER=true
-# INSTALL_JENKINS=true
-# INSTALL_GIT=true
+# Install all services
+ansible-playbook setup-all.yml
 
-# Note: This is an example file. 
-# Currently, the setup script uses an interactive menu.
-# This file can be used as a reference or for future automation features.
+# Install single service
+ansible-playbook setup-mysql.yml
+ansible-playbook setup-python.yml
+ansible-playbook setup-docker.yml

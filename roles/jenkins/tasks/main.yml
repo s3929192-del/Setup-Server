@@ -1,0 +1,81 @@
+---
+# Jenkins Installation Tasks
+- name: Install Java (required for Jenkins) on Debian/Ubuntu
+  apt:
+    name: openjdk-11-jdk
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+  become: yes
+
+- name: Install Java (required for Jenkins) on RedHat/CentOS
+  yum:
+    name: java-11-openjdk
+    state: present
+  when: ansible_os_family == "RedHat"
+  become: yes
+
+- name: Add Jenkins GPG key (Debian/Ubuntu)
+  apt_key:
+    url: https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+    state: present
+  when: ansible_os_family == "Debian"
+  become: yes
+
+- name: Add Jenkins repository (Debian/Ubuntu)
+  apt_repository:
+    repo: "deb https://pkg.jenkins.io/debian-stable binary/"
+    state: present
+  when: ansible_os_family == "Debian"
+  become: yes
+
+- name: Install Jenkins (Debian/Ubuntu)
+  apt:
+    name: jenkins
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+  become: yes
+
+- name: Add Jenkins repository (RedHat/CentOS)
+  get_url:
+    url: https://pkg.jenkins.io/redhat-stable/jenkins.repo
+    dest: /etc/yum.repos.d/jenkins.repo
+  when: ansible_os_family == "RedHat"
+  become: yes
+
+- name: Import Jenkins GPG key (RedHat/CentOS)
+  rpm_key:
+    key: https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+    state: present
+  when: ansible_os_family == "RedHat"
+  become: yes
+
+- name: Install Jenkins (RedHat/CentOS)
+  yum:
+    name: jenkins
+    state: present
+  when: ansible_os_family == "RedHat"
+  become: yes
+
+- name: Ensure Jenkins service is started and enabled
+  service:
+    name: jenkins
+    state: started
+    enabled: yes
+  become: yes
+
+- name: Wait for Jenkins to start
+  pause:
+    seconds: 10
+
+- name: Get Jenkins initial admin password
+  slurp:
+    src: /var/lib/jenkins/secrets/initialAdminPassword
+  register: jenkins_password
+  become: yes
+  ignore_errors: yes
+
+- name: Display Jenkins installation success message
+  debug:
+    msg: "Jenkins installation completed! Access at http://localhost:8080. Initial password: {{ jenkins_password.content | b64decode | trim if jenkins_password is succeeded else 'Check /var/lib/jenkins/secrets/initialAdminPassword' }}"

@@ -1,0 +1,25 @@
+---
+# Git Installation Tasks
+- name: Install Git on Debian/Ubuntu
+  apt:
+    name: git
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+  become: yes
+
+- name: Install Git on RedHat/CentOS
+  yum:
+    name: git
+    state: present
+  when: ansible_os_family == "RedHat"
+  become: yes
+
+- name: Verify Git installation
+  command: git --version
+  register: git_version
+  changed_when: false
+
+- name: Display Git version
+  debug:
+    msg: "Git installation completed! Version: {{ git_version.stdout }}"

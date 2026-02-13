@@ -1,0 +1,30 @@
+---
+# Python Installation Tasks
+- name: Install Python on Debian/Ubuntu
+  apt:
+    name:
+      - python3
+      - python3-pip
+      - python3-venv
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+  become: yes
+
+- name: Install Python on RedHat/CentOS
+  yum:
+    name:
+      - python3
+      - python3-pip
+    state: present
+  when: ansible_os_family == "RedHat"
+  become: yes
+
+- name: Verify Python installation
+  command: python3 --version
+  register: python_version
+  changed_when: false
+
+- name: Display Python version
+  debug:
+    msg: "Python installation completed! Version: {{ python_version.stdout }}"
